@@ -1,20 +1,6 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Chimera cports local <local@chimera-linux>
-Date: Fri, 8 May 2026 00:00:00 +0200
-Subject: [PATCH 2/2] Database: replace removed std::ptr_fun usage
-
-std::ptr_fun was deprecated in C++11 and removed from newer C++
-standard-library modes. Replace the old adaptor chain with lambdas that
-preserve the existing trim behavior.
----
- src/Database.cpp | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/src/Database.cpp b/src/Database.cpp
-index 0000000..0000000 100644
 --- a/src/Database.cpp
 +++ b/src/Database.cpp
-@@ -58,14 +58,14 @@
+@@ -58,15 +58,15 @@
  // trim from start
  
  static inline std::string &ltrim(std::string &s) {
@@ -32,5 +18,3 @@ index 0000000..0000000 100644
  
   return s;
  }
--- 
-2.50.0
