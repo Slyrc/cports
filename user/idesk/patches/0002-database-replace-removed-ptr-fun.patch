@@ -1,6 +1,8 @@
+diff --git a/src/Database.cpp b/src/Database.cpp
+index 4d27e29..0e42a46 100644
 --- a/src/Database.cpp
 +++ b/src/Database.cpp
-@@ -58,15 +58,15 @@
+@@ -58,15 +58,15 @@ std::string EscapeChars( const std::string s,
  // trim from start
  
  static inline std::string &ltrim(std::string &s) {
