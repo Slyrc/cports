@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Chimera cports local <local@chimera-linux>
+Date: Fri, 8 May 2026 00:00:00 +0200
+Subject: [PATCH 2/2] Database: replace removed std::ptr_fun usage
+
+std::ptr_fun was deprecated in C++11 and removed from newer C++
+standard-library modes. Replace the old adaptor chain with lambdas that
+preserve the existing trim behavior.
+---
+ src/Database.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/Database.cpp b/src/Database.cpp
+index 0000000..0000000 100644
+--- a/src/Database.cpp
++++ b/src/Database.cpp
+@@ -58,14 +58,14 @@
+ // trim from start
+ 
+ static inline std::string &ltrim(std::string &s) {
+- s.erase(s.begin(), std::find_if(s.begin(), s.end(), std::not1(std::ptr_fun<int, int>(std::isspace))));
++ s.erase(s.begin(), std::find_if(s.begin(), s.end(), [](unsigned char c) { return !std::isspace(c); }));
+ 
+  return s;
+ }
+ 
+ // trim from end
+ 
+ static inline std::string &rtrim(std::string &s) {
+- s.erase(std::find_if(s.rbegin(), s.rend(), std::not1(std::ptr_fun<int, int>(std::isspace))).base(), s.end());
++ s.erase(std::find_if(s.rbegin(), s.rend(), [](unsigned char c) { return !std::isspace(c); }).base(), s.end());
+ 
+  return s;
+ }
+-- 
+2.50.0
